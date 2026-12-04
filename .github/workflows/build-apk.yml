@@ -1,0 +1,26 @@
+name: Build bivaydi ultra APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o bivaydi-premium-ultra-fixed.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.7
+      - working-directory: bivaydi-premium-ultra
+        run: gradle assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bivaydi-premium-release-apk
+          path: bivaydi-premium-ultra/app/build/outputs/apk/release/*.apk
